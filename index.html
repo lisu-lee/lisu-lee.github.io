@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lisu Lee Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,500;1,400&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="scripts/scripts.js" defer></script>
+</head>
+<body>
+  <nav>
+    <span class="nav-name" id="nav-name">Lisu Lee</span>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <!-- Language Toggle -->
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">KO</button>
+      </div>
+
+      <div class="nav-dropdown" id="navDropdown">
+        <button class="nav-dl-btn" onclick="toggleDropdown()">
+          <i class="fa fa-download"></i>
+          <span data-i18n="nav.download">Download</span>
+          <i class="fa fa-chevron-down chevron"></i>
+        </button>
+        <div class="dropdown-menu">
+          <a href="files/resume.pdf" download="Lisu_Lee_Resume.pdf">
+            <i class="fa fa-file-alt"></i> <span data-i18n="nav.resume">Resume</span>
+          </a>
+          <!-- <a href="files/cover_letter.pdf" download="Lisu_Lee_Cover_Letter.pdf">
+            <i class="fa fa-file-lines"></i> <span data-i18n="nav.cover">Cover Letter</span>
+          </a> -->
+        </div>
+      </div>
+    </div>
+  </nav>
+
+<!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1 id="hero-name">Lisu Lee</h1>
+        <p class="hero-sub" data-i18n="hero.sub">I'm a data analytics student at BCIT — I work with messy datasets, build models, and turn numbers into something people can actually use.</p>
+        <div class="hero-links">
+          <a href="#projects" class="hero-btn"><i class="fas fa-table-list"></i> <span data-i18n="hero.btn1">View Projects</span></a>
+          <a href="#contact" class="hero-btn outline"><i class="fas fa-envelope"></i> <span data-i18n="hero.btn2">Get in Touch</span></a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="project-preview">
+          <p class="project-preview-label" data-i18n="hero.card.label">Latest Project</p>
+          <p class="project-preview-title">LA Crime Pattern Analysis</p>
+          <p class="project-preview-desc" data-i18n="hero.card.desc">Analyzed 800K+ crime records from the LAPD open data portal to identify spatial and temporal patterns across neighborhoods.</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Pandas</span>
+            <span class="project-tag">Tableau</span>
+          </div>
+          <a href="projects/index.html" class="project-preview-link" data-i18n="hero.card.link">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ABOUT -->
+  <section class="section fade" id="about">
+    <h2 class="section-title" data-i18n="about.title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-i18n="about.p1">Hi, I'm Lisu — a data analyst based in Vancouver, BC. I'm currently a full-time student at BCIT, where I've been building a strong foundation in data analysis, statistics, and web technologies.</p>
+        <p data-i18n="about.p2">I enjoy finding patterns in messy datasets and translating them into clear stories that help people make better decisions. I'm especially drawn to projects involving user behavior, business metrics, and exploratory data analysis.</p>
+      </div>
+      <div class="about-meta">
+        <table class="meta-table">
+          <tr><td data-i18n="about.meta.education">Education</td><td>BCIT — Computer Information Technology</td></tr>
+          <tr><td data-i18n="about.meta.location">Location</td><td data-i18n="about.meta.location.val">Bucheon, South Korea</td></tr>
+          <tr><td data-i18n="about.meta.languages">Languages</td><td data-i18n="about.meta.languages.val">Korean, English</td></tr>
+          <tr><td data-i18n="about.meta.interests">Interests</td><td data-i18n="about.meta.interests.val">Data Storytelling</td></tr>
+          <tr><td data-i18n="about.meta.availability">Availability</td><td data-i18n="about.meta.availability.val">Open to opportunities</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+<!-- PROJECTS -->
+  <section class="section fade" id="projects">
+    <h2 class="section-title" data-i18n="projects.title">Projects</h2>
+    <div class="projects-list">
+
+      <a href="projects/index.html" class="project-card">
+        <div class="project-header">
+          <div class="project-title">LA Crime Data Analysis & Classification</div>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">SMOTE</span>
+          </div>
+        </div>
+        <p class="project-desc" data-i18n="projects.lacrime.desc">End-to-end data science project on the City of Los Angeles' public crime dataset — from raw data cleaning and EDA through to a multi-class machine learning model predicting crime type across ~790K LAPD incident records.</p>
+        <div class="project-result" data-i18n="projects.lacrime.result">Random Forest achieved 0.587 accuracy and 0.942 ROC-AUC across 15 crime types</div>
+      </a>
+
+      <div class="project-card coming-soon">
+        <div class="project-header">
+          <div class="project-title" data-i18n="projects.soon">Coming Soon</div>
+        </div>
+        <p class="project-desc" data-i18n="projects.soon.desc">Next project in progress.</p>
+      </div>
+
+      <div class="project-card coming-soon">
+        <div class="project-header">
+          <div class="project-title" data-i18n="projects.soon">Coming Soon</div>
+        </div>
+        <p class="project-desc" data-i18n="projects.soon.desc">Next project in progress.</p>
+      </div>
+
+    </div>
+  </section>
+
+<!-- SKILLS -->
+  <section class="section fade" id="skills">
+    <h2 class="section-title" data-i18n="skills.title">Skills</h2>
+    <div class="skills-grid">
+
+      <div class="skill-col">
+        <h3 data-i18n="skills.cat1">Languages & Query</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-col">
+        <h3 data-i18n="skills.cat2">Libraries & Frameworks</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Seaborn</span>
+          <span class="skill-tag">SMOTE</span>
+        </div>
+      </div>
+
+      <div class="skill-col">
+        <h3 data-i18n="skills.cat3">Visualization & BI</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Power BI</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+<!-- CONTACT -->
+  <section class="section fade" id="contact">
+    <h2 class="section-title" data-i18n="contact.title">Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-info-col">
+        <h3 data-i18n="contact.subtitle">Get in Touch</h3>
+        <div class="contact-row"><i class="fa fa-envelope"></i><a href="mailto:lisulee116@gmail.com">lisulee116@gmail.com</a></div>
+        <div class="contact-row"><i class="fab fa-github"></i><a href="https://github.com/lisulee116" target="_blank">github.com/lisulee116</a></div>
+        <div class="contact-row"><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/lisu-lee" target="_blank">linkedin.com/in/lisu-lee</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p id="footer-text">&copy; 2026 Lisu Lee &nbsp;·&nbsp; <a href="https://github.com/lisulee116">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/lisu-lee">LinkedIn</a></p>
+  </footer>
+</body>
+</html>

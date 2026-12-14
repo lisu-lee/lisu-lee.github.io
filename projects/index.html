@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA Crime Pattern Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,500;1,400&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../projects/css/la-crime.css">
+<script src="../projects/scripts/la-crime.js" defer></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../portfolio.html" class="nav-logo">Lisu Lee</a>
+  <ul class="nav-links">
+    <li><a href="../portfolio.html#projects" data-i18n="nav.projects">Projects</a></li>
+    <li><a href="../portfolio.html#skills" data-i18n="nav.skills">Skills</a></li>
+    <li><a href="../portfolio.html#contact" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    <span class="lang-sep">|</span>
+    <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">KO</button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="../index.html" data-i18n="bc.home">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="../index.html#projects" data-i18n="bc.projects">Projects</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>LA Crime Pattern Analysis</span>
+    </div>
+    <h1 class="project-title">LA Crime Pattern Analysis &amp; Classification</h1>
+    <p class="project-subtitle" data-i18n="hdr.sub">End-to-end data science project — from raw LAPD records to a tuned multi-class classifier that predicts crime type.</p>
+    <div class="header-meta">
+      <span class="tag">Python</span>
+      <span class="tag">pandas</span>
+      <span class="tag">scikit-learn</span>
+      <span class="tag">SMOTE</span>
+      <span class="tag">Random Forest</span>
+      <span class="tag">SVM</span>
+      <a href="https://github.com/lisulee116/la-crime-data-analysis" target="_blank" class="github-link">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span data-i18n="hdr.github">View on GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <section>
+    <p class="section-label" data-i18n="ov.label">Project Overview</p>
+    <div class="overview-grid">
+      <div class="overview-cell">
+        <div class="label" data-i18n="ov.dataset">Dataset</div>
+        <div class="value">LAPD Open Data<small data-i18n="ov.dataset.sub">Crime Data 2020 – Present</small></div>
+      </div>
+      <div class="overview-cell">
+        <div class="label" data-i18n="ov.scale">Scale</div>
+        <div class="value"><span data-i18n="ov.scale.val">~1M records</span><small data-i18n="ov.scale.sub">cleaned to ~791K rows</small></div>
+      </div>
+      <div class="overview-cell">
+        <div class="label" data-i18n="ov.goal">Goal</div>
+        <div class="value"><span data-i18n="ov.goal.val">Predict crime type</span><small data-i18n="ov.goal.sub">15-class classification</small></div>
+      </div>
+      <div class="overview-cell overview-viz">
+        <div class="label" data-i18n="ov.viz">Visualization</div>
+        <div class="viz-placeholder-small">
+          <a class="placeholder-badge" href="#dashboard" data-i18n="ov.viz.badge">Tableau Public dashboard ↓</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="ov.desc">
+      The City of Los Angeles publishes every reported crime incident going back to 2020. This project takes that raw, real-world data through the full pipeline — cleaning, exploratory analysis, feature selection, and machine learning — to see how well the circumstances of a crime predict what type of crime it is.
+    </p>
+  </section>
+
+  <!-- PIPELINE -->
+  <section>
+    <p class="section-label" data-i18n="pl.label">Pipeline</p>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <span class="step-num" data-i18n="pl.s1.num">Phase 1</span>
+        <div class="step-content">
+          <span class="step-name" data-i18n="pl.s1.name">Data Cleaning</span>
+          <span class="step-desc" data-i18n="pl.s1.desc">Parse, normalize, engineer features from 1M raw records</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <span class="step-num" data-i18n="pl.s2.num">Phase 2</span>
+        <div class="step-content">
+          <span class="step-name" data-i18n="pl.s2.name">EDA</span>
+          <span class="step-desc" data-i18n="pl.s2.desc">Crime patterns by area, time, and victim demographics</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <span class="step-num" data-i18n="pl.s3.num">Phase 3</span>
+        <div class="step-content">
+          <span class="step-name" data-i18n="pl.s3.name">Feature Selection</span>
+          <span class="step-desc" data-i18n="pl.s3.desc">4 methods to identify the strongest predictors</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <span class="step-num" data-i18n="pl.s4.num">Phase 4</span>
+        <div class="step-content">
+          <span class="step-name" data-i18n="pl.s4.name">Modeling</span>
+          <span class="step-desc" data-i18n="pl.s4.desc">3 models × 3 resampling strategies, tuned with GridSearchCV</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 1: DATA CLEANING -->
+  <section>
+    <p class="section-label" data-i18n="p1.label">Phase 1 — Data Cleaning</p>
+    <h2 class="section-title" data-i18n="p1.title">From 1,004,991 raw records to a clean, analysis-ready dataset</h2>
+    <div class="phase-block">
+      <h3><span class="phase-num" data-i18n="p1.ch">Challenges</span> <span data-i18n="p1.h3">What the raw data looked like</span></h3>
+      <ul class="detail-list">
+        <li data-i18n="p1.li1">Date and time columns stored as strings — needed parsing and normalization to extract YEAR, MONTH, DAY_OF_WEEK, and TIME_PERIOD</li>
+        <li data-i18n="p1.li2">Victim age had invalid entries (0, negatives, &gt;120) and mixed string/numeric types</li>
+        <li data-i18n="p1.li3">Victim sex and descent codes mapped to full labels (e.g., "H" → "Hispanic/Latin/Mexican")</li>
+        <li data-i18n="p1.li4">MO codes (modus operandi) were comma-separated integers — joined to a human-readable descriptions lookup table</li>
+        <li data-i18n="p1.li5">Weapon and premise fields had high missingness (~67% for weapon); retained as-is since "no weapon" is itself informative</li>
+      </ul>
+    </div>
+    <div class="highlight-box" data-i18n="p1.out">
+      <strong>Output:</strong> ~791K records after filtering to the top 15 crime types — which account for the majority of incidents and keep the classification task tractable. 35 columns including engineered features.
+    </div>
+  </section>
+
+  <!-- PHASE 2: EDA -->
+  <section>
+    <p class="section-label" data-i18n="p2.label">Phase 2 — Exploratory Data Analysis</p>
+    <h2 class="section-title" data-i18n="p2.title">Key patterns in time, place, and victims</h2>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <span class="finding-label" data-i18n="f1.label">Peak Crime Area</span>
+        <span class="finding-value">Central</span>
+        <span class="finding-desc" data-i18n="f1.desc">LAPD's Central division consistently leads in incident count — dense urban core with high foot traffic and mixed land use.</span>
+      </div>
+      <div class="finding-card">
+        <span class="finding-label" data-i18n="f2.label">Most Common Day</span>
+        <span class="finding-value" data-i18n="f2.val">Friday</span>
+        <span class="finding-desc" data-i18n="f2.desc">Incidents cluster toward the end of the week, with weekday counts generally exceeding weekends.</span>
+      </div>
+      <div class="finding-card">
+        <span class="finding-label" data-i18n="f3.label">Peak Victim Age</span>
+        <span class="finding-value" data-i18n="f3.val">30 – 35</span>
+        <span class="finding-desc" data-i18n="f3.desc">Most victims are 30–35 years old; the median age is 37 (from 658,740 records with a valid age). Minors (under 17) represent a small but distinct group.</span>
+      </div>
+      <div class="finding-card">
+        <span class="finding-label" data-i18n="f4.label">Top Crime Type</span>
+        <span class="finding-value" data-i18n="f4.val">Theft</span>
+        <span class="finding-desc" data-i18n="f4.desc">Vehicle theft and identity theft dominate. Battery and assault are the most common violent types.</span>
+      </div>
+    </div>
+
+    <div class="highlight-box" data-i18n="p2.hl">
+      <strong>Unexpected finding:</strong> seasonal variation was more muted than expected — crime volume is surprisingly consistent across months, with no dramatic summer spike. This foreshadowed the model result where temporal features carried less weight than location and circumstance.
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+<section id="dashboard">
+  <p class="section-label" data-i18n="db.label">Interactive Dashboard</p>
+  <div class="tableau-embed">
+    <iframe src="https://public.tableau.com/views/la-crime-tableau1/LACrimeStory?:showVizHome=no&:embed=true" title="LA Crime Tableau story" loading="lazy"></iframe>
+  </div>
+  <p style="font-size:0.78rem; color:var(--text-muted);">
+    <span data-i18n="db.note">Built with Tableau Public.</span>
+    <a href="https://public.tableau.com/views/la-crime-tableau1/LACrimeStory" target="_blank" data-i18n="db.open">Open full view ↗</a>
+  </p>
+</section>
+
+  <!-- PHASE 3: FEATURE SELECTION -->
+  <section>
+    <p class="section-label" data-i18n="p3.label">Phase 3 — Feature Selection</p>
+    <h2 class="section-title" data-i18n="p3.title">What actually predicts crime type?</h2>
+
+    <div class="feature-table">
+      <div class="feature-table-row head">
+        <span data-i18n="fs.h1">Method</span>
+        <span data-i18n="fs.h2">Top predictors</span>
+        <span data-i18n="fs.h3">Key finding</span>
+      </div>
+      <div class="feature-table-row">
+        <span class="method" data-i18n="fs.r1.m">Variance Filter</span>
+        <span class="features" data-i18n="fs.r1.f">Removed near-zero-variance columns (e.g. Part_Type flag)</span>
+        <span class="verdict" data-i18n="fs.r1.v">Pruned noise</span>
+      </div>
+      <div class="feature-table-row">
+        <span class="method" data-i18n="fs.r2.m">Correlation</span>
+        <span class="features" data-i18n="fs.r2.f">Premise code, weapon code, victim descent — high correlation with target</span>
+        <span class="verdict" data-i18n="fs.r2.v">Location matters</span>
+      </div>
+      <div class="feature-table-row">
+        <span class="method" data-i18n="fs.r3.m">Chi-Square</span>
+        <span class="features" data-i18n="fs.r3.f">Premise type, weapon type, victim sex — statistically significant</span>
+        <span class="verdict" data-i18n="fs.r3.v">Context &gt; time</span>
+      </div>
+      <div class="feature-table-row">
+        <span class="method" data-i18n="fs.r4.m">Mutual Information</span>
+        <span class="features" data-i18n="fs.r4.f">Premise code and weapon code dominate; temporal features rank low</span>
+        <span class="verdict" data-i18n="fs.r4.v">Confirms above</span>
+      </div>
+    </div>
+
+    <div class="highlight-box" data-i18n="p3.hl">
+      <strong>Consistent finding across all 4 methods:</strong> Premise type (where the crime happened — street, parking lot, residence), weapon used, and victim descriptors are the strongest predictors of crime type. Temporal features like hour and day of week ranked consistently low — knowing <em>when</em> a crime happened tells you much less about <em>what kind</em> it was than knowing <em>where</em> and <em>how</em>.
+    </div>
+  </section>
+
+  <!-- PHASE 4: MODELING -->
+  <section>
+    <p class="section-label" data-i18n="p4.label">Phase 4 — Modeling &amp; Evaluation</p>
+    <h2 class="section-title" data-i18n="p4.title">3 models × 3 resampling strategies = 9 combinations</h2>
+
+    <p style="font-size:0.88rem; color:var(--text-muted);" data-i18n="p4.intro">
+      Crime type is highly imbalanced — theft alone accounts for a disproportionate share of records. Three class-balancing strategies were tested against each model to understand the accuracy vs. fairness trade-off.
+    </p>
+
+    <div class="results-table-wrap">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th data-i18n="rt.model">Model</th>
+            <th data-i18n="rt.resamp">Resampling</th>
+            <th data-i18n="rt.acc">Accuracy</th>
+            <th>F1 (macro)</th>
+            <th>F1 (weighted)</th>
+            <th>ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="winner">
+            <td><strong>Random Forest</strong></td>
+            <td data-i18n="rt.orig">Original</td>
+            <td class="metric-best">0.587</td>
+            <td>0.473</td>
+            <td class="metric-best">0.544</td>
+            <td class="metric-best">0.942</td>
+          </tr>
+          <tr>
+            <td>Random Forest</td>
+            <td>SMOTE</td>
+            <td>0.569</td>
+            <td><span class="metric-best">0.483</span></td>
+            <td>0.543</td>
+            <td>0.940</td>
+          </tr>
+          <tr>
+            <td>SVM (RBF)</td>
+            <td>SMOTE</td>
+            <td>0.517</td>
+            <td>0.446</td>
+            <td>0.500</td>
+            <td>0.929</td>
+          </tr>
+          <tr>
+            <td>Logistic Regression</td>
+            <td data-i18n="rt.under">Undersampling</td>
+            <td>0.473</td>
+            <td>0.393</td>
+            <td>0.448</td>
+            <td>0.915</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;" data-i18n="p4.note">
+      Best result per metric is highlighted. Full table includes all 9 combinations; representative rows shown.
+    </p>
+  </section>
+
+  <!-- ENGINEERING NOTES -->
+  <section>
+    <p class="section-label" data-i18n="en.label">Engineering Notes</p>
+    <h2 class="section-title" data-i18n="en.title">Problems caught and fixed along the way</h2>
+    <div class="phase-block">
+      <div class="eng-notes">
+        <div class="eng-note">
+          <div class="eng-note-icon">1</div>
+          <div data-i18n="en.n1">
+            <code>liblinear</code> → <code>saga</code> solver switch — The initially planned solver doesn't support multi-class problems with more than 2 classes. Caught during Logistic Regression training and switched to <code>saga</code>, which handles multinomial classification natively.
+          </div>
+        </div>
+        <div class="eng-note">
+          <div class="eng-note-icon">2</div>
+          <div data-i18n="en.n2">
+            <strong>SVM subsampling</strong> — SVM training time scales poorly with dataset size (~791K rows). Tuning and final evaluation use a stratified subsample with the trade-off documented: a small accuracy gap vs. the full-data baseline was measured and noted rather than ignored.
+          </div>
+        </div>
+        <div class="eng-note">
+          <div class="eng-note-icon">3</div>
+          <div data-i18n="en.n3">
+            <strong>Reproducibility fix</strong> — <code>mutual_info_classif</code> was called without a <code>random_state</code> argument, making feature-importance rankings silently non-deterministic between runs. Fixed by pinning the seed, ensuring consistent feature selection across experiments.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKEAWAY -->
+  <section>
+    <p class="section-label" data-i18n="tk.label">Conclusion</p>
+    <div class="takeaway">
+      <span class="tk-label" data-i18n="tk.klabel">Key Takeaway</span>
+      <p class="tk-title" data-i18n="tk.title">Random Forest on original data wins — but the SMOTE result tells its own story.</p>
+      <p class="tk-body" data-i18n="tk.body">
+        The best overall model was <strong>Random Forest trained on unbalanced data</strong> (Accuracy: 0.587, ROC-AUC: 0.942). But switching to SMOTE-balanced training improved macro F1 from 0.473 → 0.483 at a minor accuracy cost — meaning the model became <strong>more equitable across rare crime types</strong>, not just better at predicting the dominant ones. Which version is "better" depends on the use case: overall performance vs. fairness across all classes. This is a real trade-off worth surfacing, not a tie.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>LA Crime Pattern Analysis · <a href="https://github.com/lisulee116/la-crime-data-analysis" target="_blank" data-i18n="foot.repo">GitHub repo</a> · <a href="../index.html" data-i18n="foot.back">← Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
