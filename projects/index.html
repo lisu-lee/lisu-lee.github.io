@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LA Crime Pattern Analysis</title>
+<title>LA Crime Data Analysis &amp; Classification</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,500;1,400&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../projects/css/la-crime.css">
 <script src="../projects/scripts/la-crime.js" defer></script>
@@ -33,9 +33,9 @@
       <span class="breadcrumb-sep">›</span>
       <a href="../index.html#projects" data-i18n="bc.projects">Projects</a>
       <span class="breadcrumb-sep">›</span>
-      <span>LA Crime Pattern Analysis</span>
+      <span>LA Crime Data Analysis &amp; Classification</span>
     </div>
-    <h1 class="project-title">LA Crime Pattern Analysis &amp; Classification</h1>
+    <h1 class="project-title">LA Crime Data Analysis &amp; Classification</h1>
     <p class="project-subtitle" data-i18n="hdr.sub">End-to-end data science project — from raw LAPD records to a tuned multi-class classifier that predicts crime type.</p>
     <div class="header-meta">
       <span class="tag">Python</span>
@@ -150,7 +150,7 @@
       <div class="finding-card">
         <span class="finding-label" data-i18n="f2.label">Most Common Day</span>
         <span class="finding-value" data-i18n="f2.val">Friday</span>
-        <span class="finding-desc" data-i18n="f2.desc">Incidents cluster toward the end of the week, with weekday counts generally exceeding weekends.</span>
+        <span class="finding-desc" data-i18n="f2.desc">Friday is the busiest day at about 640 incidents per day, versus 580–615 on other days. Per day, weekdays and weekends are nearly identical.</span>
       </div>
       <div class="finding-card">
         <span class="finding-label" data-i18n="f3.label">Peak Victim Age</span>
@@ -159,8 +159,8 @@
       </div>
       <div class="finding-card">
         <span class="finding-label" data-i18n="f4.label">Top Crime Type</span>
-        <span class="finding-value" data-i18n="f4.val">Theft</span>
-        <span class="finding-desc" data-i18n="f4.desc">Vehicle theft and identity theft dominate. Battery and assault are the most common violent types.</span>
+        <span class="finding-value" data-i18n="f4.val">Stolen Vehicles</span>
+        <span class="finding-desc" data-i18n="f4.desc">Stolen vehicles are the single most common crime (about 11% of incidents), followed by simple battery (about 8%) and identity theft (about 6%).</span>
       </div>
     </div>
 
@@ -297,7 +297,7 @@
         <div class="eng-note">
           <div class="eng-note-icon">2</div>
           <div data-i18n="en.n2">
-            <strong>SVM subsampling</strong> — SVM training time scales poorly with dataset size (~791K rows). Tuning and final evaluation use a stratified subsample with the trade-off documented: a small accuracy gap vs. the full-data baseline was measured and noted rather than ignored.
+            <strong>Training subsample</strong> — SVM training time scales poorly with dataset size (~791K rows), so tuning and final model training use a stratified 20,000-row sample, while every model is evaluated on the full 158,202-row test set. The trade-off was measured, not ignored: a Random Forest trained on the full 632,807 training rows reached 0.636 accuracy and 0.535 macro F1, versus 0.587 and 0.473 on the sample, so the results shown here likely understate full-data performance.
           </div>
         </div>
         <div class="eng-note">
