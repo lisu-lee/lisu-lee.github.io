@@ -26,8 +26,8 @@ const translations = {
     'nav.resume':   'Resume',
     'nav.cover':    'Cover Letter',
 
-    'hero.name': 'Lisu Lee',
-    'hero.sub':  "I'm a data analytics student at BCIT — I work with messy datasets, build models, and turn numbers into something people can actually use.",
+    'hero.name': 'Sugyeong (Lisu) Lee',
+    'hero.sub':  "I'm a data analyst with a BCIT diploma — I work with messy datasets, build models, and turn numbers into something people can actually use.",
     'hero.btn1': 'View Projects',
     'hero.btn2': 'Get in Touch',
 
@@ -36,8 +36,8 @@ const translations = {
     'hero.card.link':  'View Project →',
 
     'about.title': 'About Me',
-    'about.p1':    "Hi, I'm Lisu — a data analyst based in Vancouver, BC. I'm currently a full-time student at BCIT, where I've been building a strong foundation in data analysis, statistics, and web technologies.",
-    'about.p2':    "I enjoy finding patterns in messy datasets and translating them into clear stories that help people make better decisions. I'm especially drawn to projects involving user behavior, business metrics, and exploratory data analysis.",
+    'about.p1':    "Hi, I'm Lisu — a data analyst based in Bucheon, South Korea. I graduated from BCIT in Vancouver with a Computer Information Technology diploma, where I built a foundation in Python, SQL, and data visualization.",
+    'about.p2':    "I enjoy finding patterns in messy datasets and turning them into clear stories that help people make better decisions, and I'm especially interested in user behavior and business metrics. I'm looking for an entry-level or internship role in data analytics.",
 
     'about.meta.education':        'Education',
     'about.meta.location':         'Location',
@@ -63,7 +63,7 @@ const translations = {
     'contact.title':    'Contact',
     'contact.subtitle': 'Get in Touch',
 
-    'footer': '© 2026 Lisu Lee &nbsp;·&nbsp; <a href="https://github.com/lisulee116">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/lisu-lee">LinkedIn</a>',
+    'footer': '© 2026 Sugyeong (Lisu) Lee &nbsp;·&nbsp; <a href="https://github.com/lisu-lee">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/lisu-lee">LinkedIn</a>',
   },
 
   ko: {
@@ -76,7 +76,7 @@ const translations = {
     'nav.cover':    '자기소개서',
 
     'hero.name': '이수경',
-    'hero.sub':  '데이터 분석을 공부하며 복잡한 데이터셋에서 의미 있는 패턴을 찾고, 이를 사람들이 실제로 활용할 수 있는 인사이트로 만드는 작업을 해왔습니다.',
+    'hero.sub':  'BCIT에서 데이터 분석을 공부했고, 복잡한 데이터셋에서 의미 있는 패턴을 찾아 사람들이 실제로 활용할 수 있는 인사이트로 만드는 작업을 해왔습니다.',
     'hero.btn1': '프로젝트 보기',
     'hero.btn2': '연락하기',
 
@@ -85,8 +85,8 @@ const translations = {
     'hero.card.link':  '프로젝트 보기 →',
 
     'about.title': '소개',
-    'about.p1':    '안녕하세요, 이수경입니다. 캐나다 BCIT에서 데이터 분석을 공부했으며, 현재 데이터 분야 취업을 준비 중입니다.',
-    'about.p2':    '복잡한 데이터에서 패턴을 발견하고, 이를 의사결정에 도움이 되는 명확한 이야기로 풀어내는 것을 좋아합니다. 특히 사용자 행동 분석, 비즈니스 지표, 탐색적 데이터 분석에 관심이 많습니다.',
+    'about.p1':    '안녕하세요, 이수경입니다. 캐나다 밴쿠버의 BCIT에서 Computer Information Technology 학위를 마쳤고, Python, SQL, 데이터 시각화를 중심으로 데이터 분석을 공부했습니다. 현재는 한국에서 데이터 분야 취업을 준비하고 있습니다.',
+    'about.p2':    '복잡한 데이터에서 패턴을 찾아 의사결정에 도움이 되는 명확한 이야기로 풀어내는 것을 좋아하며, 특히 사용자 행동과 비즈니스 지표에 관심이 많습니다. 신입 또는 인턴 데이터 분석가 포지션을 찾고 있습니다.',
 
     'about.meta.education':        '학력',
     'about.meta.location':         '위치',
@@ -112,7 +112,7 @@ const translations = {
     'contact.title':    '연락처',
     'contact.subtitle': '연락하기',
 
-    'footer': '© 2026 이수경 &nbsp;·&nbsp; <a href="https://github.com/lisulee116">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/lisu-lee">LinkedIn</a>',
+    'footer': '© 2026 이수경 &nbsp;·&nbsp; <a href="https://github.com/lisu-lee">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/lisu-lee">LinkedIn</a>',
   }
 };
 
